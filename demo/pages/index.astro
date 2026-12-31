@@ -6,24 +6,24 @@ import Footer from '../Footer.astro';
 import Chat from '../Chat.astro';
 import HeroIntake from '../Intake.astro';
 import '../style.css';
-const mapPosition=()=> 'left:50%;top:50%';
+const mapPosition=({x,y}:typeof locations[number])=> `left:${x}%;top:${y}%`;
 const initialCategory=serviceCategories[0];
 ---
-<!doctype html><html lang="nl" data-skin="1"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Houtmeubeldesigns.nl | Houten meubels op maat in Nieuwekerk</title><meta name="robots" content="noindex,nofollow"/></head>
+<!doctype html><html lang="nl" data-skin="1"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Houtmeubeldesigns.nl | Houten meubels op maat in Nieuwerkerk aan den IJssel</title><meta name="robots" content="noindex,nofollow"/></head>
 <body id="top"><Header/><main>
   {/* HERO */}
   <section class="team-hero relative overflow-hidden">
     <picture class="team-picture">
-      <source media="(min-width: 64rem)" srcset="/36577715.webp" />
-      <img src="/29068708.webp" alt="Loungehoek op een terras" fetchpriority="high" width="1080" height="1216" />
+      <source media="(min-width: 64rem)" srcset="/34277692.webp" />
+      <img src="/34277692.webp" alt="Loungehoek op een terras" fetchpriority="high" width="1080" height="1216" />
     </picture>
     <style>
       .team-hero {background:#101f39;min-height:780px;display:flex;align-items:center}
       .team-picture {position:absolute;inset:0;overflow:hidden}
-      .team-picture img {display:block;width:100%;height:100%;object-fit:cover;object-position:39% 28%;filter:blur(2px)}
-      .team-picture::after {content:'';position:absolute;inset:0;background:rgba(5,14,29,.63)}
+      .team-picture img {display:block;width:100%;height:100%;object-fit:cover;object-position:50% 81%;filter:blur(1px)}
+      .team-picture::after {content:'';position:absolute;inset:0;background:rgba(22,14,8,.60)}
       @media(max-width:63.999rem){
-        .team-picture img {height:auto;min-height:0;object-position:center top}
+        .team-picture img {height:auto;min-height:0;object-position:32% center}
         .team-picture {background:linear-gradient(#263344,#10203a)}
         .team-picture img {mask-image:linear-gradient(black 74%,transparent)}
       }
@@ -34,7 +34,7 @@ const initialCategory=serviceCategories[0];
           <div class="flex flex-col items-center lg:items-start">
             <span class="inline-flex items-center gap-2 border text-xs font-bold px-3.5 py-1.5 rounded-full mb-6 uppercase tracking-wider bg-brand-primary/20 border-brand-primary/50 text-white">
               <span class="w-2 h-2 rounded-full animate-pulse bg-brand-primary"></span>
-<button data-call class="text-white">Nieuwekerk · {company.phone}</button>
+<button data-call class="text-white">Nieuwerkerk aan den IJssel<span class="hidden sm:inline"> · </span><span class="block sm:inline whitespace-nowrap">{company.phone}</span></button>
             </span>
             <h1 class="font-extrabold leading-[1.12] tracking-tight mb-6 text-white" style="font-size: clamp(32px, 5vw, 54px);">
 Houten meubels<br /><span class="hero-accent">op maat</span> voor<br />binnen en buiten
@@ -77,9 +77,9 @@ Van een steigerhouten hoekbank onder uw veranda tot een eiken eettafel voor het 
   <section class="relative z-20">
     <div class="w-full bg-brand-dark shadow-2xl border-y border-white/10">
       <div class="max-w-7xl mx-auto px-6 py-8 lg:px-10 lg:py-10">
-        <div class="grid grid-cols-2 lg:grid-cols-4 items-stretch gap-6 lg:gap-8">
+        <div id="usp-grid" class="grid grid-cols-2 lg:grid-cols-4 items-stretch gap-6 lg:gap-8">
           {usps.map((u) => (
-            <div class="flex h-full flex-col items-center gap-3 text-center sm:flex-row sm:items-center sm:text-left lg:gap-4">
+            <div class="flex h-full flex-col items-center gap-3 text-center justify-center">
               <span class="w-12 h-12 rounded-xl bg-brand-primary/15 text-brand-primary flex items-center justify-center shrink-0">
                 <Icon name={u.icon} class="w-6 h-6" />
               </span>
@@ -195,12 +195,12 @@ Van een steigerhouten hoekbank onder uw veranda tot een eiken eettafel voor het 
           Inspiratiegebied
         </span>
         <h2 class="font-extrabold text-3xl lg:text-4xl mb-4 text-text-dark">Actief in <span class="text-brand-primary">{company.city}</span> en omgeving</h2>
-<p class="text-gray-500 text-lg">Vanuit Nieuwekerk bespreken we de levering en montage van uw meubels.</p>
+<p class="text-gray-500 text-lg">Vanuit Nieuwerkerk aan den IJssel bespreken we de levering en montage van uw meubels.</p>
       </div>
       <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
         <div class="lg:col-span-5">
           <div id="werkgebied-map" class="wg-local-map" aria-label="Stilistische kaart van het werkgebied van Houtmeubeldesigns.nl">
-            <svg class="wg-local-svg" viewBox="0 0 600 460" role="img" aria-label="Werkgebied rond Nieuwekerk">
+            <svg class="wg-local-svg" viewBox="0 0 600 460" role="img" aria-label="Werkgebied rond Nieuwerkerk aan den IJssel">
               <defs>
                 <pattern id="wg-grid" width="32" height="32" patternUnits="userSpaceOnUse">
                   <path d="M 32 0 L 0 0 0 32" fill="none" stroke="currentColor" stroke-width="1" />
@@ -220,24 +220,24 @@ Van een steigerhouten hoekbank onder uw veranda tot een eiken eettafel voor het 
               <path class="wg-map-river" d="M478 -20 C430 72 458 126 432 196 S468 316 418 480" />
               <circle cx="302" cy="230" r="112" class="wg-map-radius wg-map-radius-outer" />
               <circle cx="302" cy="230" r="68" class="wg-map-radius wg-map-radius-inner" />
-<text x="28" y="38" class="wg-map-caption">REGIO NIEUWEKERK</text>
+<text x="28" y="38" class="wg-map-caption">ZUID-HOLLAND</text>
               <text x="28" y="58" class="wg-map-subcaption">Levering en montage</text>
             </svg>
 
             {locations.map((loc) => {
-              const isHQ = loc.slug === 'nieuwekerk';
+              const isHQ = loc.slug === 'nieuwerkerk-aan-den-ijssel';
               return (
                 <a
-                  href="#intake" data-item="Levering en montage op locatie"
+                  href="#intake" data-item={`Levering en montage in ${loc.name}`}
                   data-map-pin={loc.slug}
                   class:list={['wg-local-pin', { 'wg-local-pin--hq': isHQ }]}
-                  style={mapPosition()}
+                  style={mapPosition(loc)}
 aria-label={`Meubelmaker in ${loc.name}`}
                 >
                   {isHQ && <span class="wg-local-halo"></span>}
                   <span class="wg-local-dot"><Icon name="mapPin" class="w-3.5 h-3.5" /></span>
                   <span class="wg-local-tag">
-                    <strong>{loc.name}</strong>
+                    <strong>{loc.name.split(" aan den")[0]}</strong>
 <small>Levering bespreken</small>
                   </span>
                 </a>
@@ -246,19 +246,19 @@ aria-label={`Meubelmaker in ${loc.name}`}
 
             <div class="wg-local-legend">
               <span class="wg-local-legend-dot"></span>
-              <span>Werkgebied vanuit Nieuwekerk</span>
+              <span>Werkgebied vanuit Nieuwerkerk aan den IJssel</span>
             </div>
           </div>
         </div>
 
-        <div class="lg:col-span-7 self-center"><h3 class="font-extrabold text-2xl mb-3">Levering op locatie</h3><p class="text-gray-600 mb-6">Woont u buiten Nieuwekerk? Vermeld uw woonplaats bij uw aanvraag. Geef ook aan of het meubel door een smalle poort, een trappenhuis of een lift moet. Dan bespreken we hoe we het op de juiste plek krijgen.</p>
+        <div class="lg:col-span-7 self-center"><h3 class="font-extrabold text-2xl mb-3">Levering op locatie</h3><p class="text-gray-600 mb-6">Kies uw plaats om levering of montage te bespreken. Woont u ergens anders? Geef uw woonplaats dan door bij uw aanvraag.</p>
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 content-start">
             {locations.map((loc) => (
-              <a href="#intake" data-item="Levering en montage op locatie" data-loc-slug={loc.slug} class="group flex items-center gap-2.5 p-3.5 bg-[#f8fafc] rounded-xl border border-gray-100 hover:border-brand-primary hover:bg-brand-tint/50 hover:shadow-md hover:-translate-y-0.5 text-sm font-semibold text-text-dark transition-all duration-200 no-underline">
+              <a href="#intake" data-item={`Levering en montage in ${loc.name}`} data-loc-slug={loc.slug} class="group flex items-center gap-2 p-2.5 bg-[#f8fafc] rounded-xl border border-gray-100 hover:border-brand-primary hover:bg-brand-tint/50 hover:shadow-md hover:-translate-y-0.5 text-sm font-semibold text-text-dark transition-all duration-200 no-underline">
                 <span class="w-8 h-8 rounded-lg bg-white group-hover:bg-brand-primary text-brand-primary group-hover:text-white shadow-2xs flex items-center justify-center shrink-0 transition-colors">
                   <Icon name="mapPin" class="w-4 h-4" />
                 </span>
-                <span class="truncate group-hover:text-brand-primary transition-colors">{loc.name}</span>
+                <span class="text-sm leading-tight group-hover:text-brand-primary transition-colors">{loc.name}</span>
               </a>
             ))}
           </div>

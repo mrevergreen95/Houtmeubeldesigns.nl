@@ -15,12 +15,18 @@ export const cards = [
  ['Binnenmeubelen op maat','271816','Van een laag dressoir tot een kast die precies tussen twee muren past.','Binnenmeubelen'],
  ['Horeca & terrasmeubilair','67468','Stem tafels en banken af op uw plattegrond, met voldoende loopruimte voor de bediening.','Terrasmeubilair voor horeca']
 ];
-export const company={name:'Houtmeubeldesigns.nl',phone:'+31 6 33314793',city:'Nieuwekerk'};
+export const company={name:'Houtmeubeldesigns.nl',phone:'+31 6 33314793',city:'Nieuwerkerk aan den IJssel'};
 const icons=['sun','flame','leaf','home','construction','layers','wrench'];
 export const serviceCategories=groups.map(([name],i)=>({name,slug:'groep-'+i,icon:icons[i]}));
 export const services=groups.flatMap(([, ...items],i)=>items.map((name,j)=>({name,category:serviceCategories[i].slug,slug:`${i}-${j}`,icon:icons[i],shortDesc:''})));
 export const specializations=cards.map(([name,id,desc,item])=>({name,slug:id,image:`/${id}.webp`,imageAlt:name,desc,item}));
-export const locations=[{slug:'nieuwekerk',name:company.city}];
+const region: [string,number,number][]=[
+ [company.city,50,48], ['Capelle aan den IJssel',30,61], ['Rotterdam',12,72],
+ ['Zevenhuizen',44,25], ['Moordrecht',70,42], ['Gouda',88,34],
+ ['Waddinxveen',72,17], ['Moerkapelle',43,11], ['Bleiswijk',17,23],
+ ['Bergschenhoek',12,41], ['Krimpen aan den IJssel',48,78], ['Ouderkerk aan den IJssel',77,65]
+];
+export const locations=region.map(([name,x,y])=>({name,x,y,slug:name.toLowerCase().replaceAll(' ','-')}));
 export const galleryImages=[['29929810','Veranda in de avondzon'],['12778819','Loungestoelen op een beschut terras'],['6430742','Loungebank op houten vlonder'],['37588542','Lange tuintafel']].map(([id,alt])=>({src:`/${id}.webp`,alt}));
 export const usps=[['clipboard','Op maat gemaakt','Afgestemd op uw ruimte'],['layers','Eigen houtkeuze','Van steigerhout tot eiken'],['home','Binnen en buiten','Voor uw woning en tuin'],['construction','Ook zakelijk','Terrassen en horeca']].map(([icon,title,subtext])=>({icon,title,subtext}));
 export const recent=[

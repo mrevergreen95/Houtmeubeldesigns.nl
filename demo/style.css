@@ -456,3 +456,9 @@ select{display:block;width:100%;padding:10px;border:1px solid #d5c7bb;border-rad
 [hidden]{display:none!important}
 
 #intake{text-align:left;scroll-margin-top:20px;min-width:0}#advies{scroll-margin-top:18px}.send{background:var(--brand);color:white;padding:13px;border-radius:10px;font-weight:bold}.pick span{color:inherit}.team-hero #intake small{font-size:12px;color:#625b56}footer .text-brand-primary,.bg-brand-dark .text-brand-primary{color:#ffb370}footer .text-gray-500{color:#aaa39d}footer{padding-bottom:80px}@media(min-width:768px){footer{padding-bottom:0}}.team-picture img{min-height:100%!important;object-fit:cover}#hero-intake{min-width:0}.diensten-card{overflow-wrap:anywhere}#config label{min-width:0}#config input{min-width:0}#cw-actions button{cursor:pointer}
+#usp-grid>div{align-items:center;text-align:center;justify-content:center}
+#usp-grid p{margin-inline:auto}
+.wg-local-pin{flex-direction:column;gap:2px}.wg-local-tag{padding:4px 6px}.wg-local-tag small{display:none}.wg-local-pin:hover .wg-local-tag small,.wg-local-pin:focus .wg-local-tag small{display:block}
+.wg-local-halo{top:34%}.wg-local-tag strong{font-size:10px}.wg-local-legend{font-size:10px;max-width:95%}
+[data-loc-slug]{min-width:0;overflow-wrap:anywhere}
+@media(max-width:540px){[data-loc-slug]{padding:9px 6px;gap:5px}[data-loc-slug] span:last-child{font-size:12px}.wg-local-tag strong{font-size:8px}.wg-local-tag{padding:3px}.wg-local-map{min-height:475px}}
