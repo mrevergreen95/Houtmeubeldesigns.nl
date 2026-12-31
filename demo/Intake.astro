@@ -27,7 +27,7 @@ function preview(){
 function render(){sets.forEach((f,i)=>{f.disabled=f.hidden=i!==step});by('prev').hidden=!step;by('next').textContent=step===3?'Offerte aanvragen':'Volgende →';design.hidden=step===4;by('ready').hidden=!design.hidden;}
 function update(){sets.forEach(f=>f.disabled=false);preview();render()}
 design.oninput=update;design.onsubmit=e=>{e.preventDefault();step++;render()};by('prev').onclick=()=>{step--;render()};by('again').onclick=()=>{step=0;design.reset();update()};update();
-document.addEventListener('click',e=>{const b=(e.target as Element).closest('button');if(!b||(!b.dataset.mode&&!b.matches('[data-item],[data-goto],[data-call],.btn-whatsapp')))return;
+document.addEventListener('click',e=>{const b=(e.target as Element).closest<HTMLElement>('button,a[data-item]');if(!b||(!b.dataset.mode&&!b.matches('[data-item],[data-goto],[data-call],.btn-whatsapp')))return;
  const config=b.dataset.mode==='config';by('config').hidden=!config;by('advies').hidden=config;document.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach(t=>t.setAttribute('aria-pressed',String((t.dataset.mode==='config')===config)));
  if(!by('intake').contains(b))requestAnimationFrame(()=>by('intake').scrollIntoView({block:'start'}));
 },true);

@@ -95,9 +95,9 @@ function show(step:string, push=true){
  if(card.getBoundingClientRect().top<68||card.getBoundingClientRect().bottom>innerHeight-52)card.scrollIntoView({block:'start'});
 }
 document.addEventListener('click',e=>{
- const b=(e.target as Element).closest('button');if(!b)return;
+ const b=(e.target as Element).closest<HTMLElement>('button,a[data-item]');if(!b)return;
  const d=b.dataset;
- if(!card.contains(b))trail=['0'];
+ if(!card.contains(b)&&!b.matches('[data-item],[data-goto],[data-call],.btn-whatsapp'))return; if(!card.contains(b))trail=['0'];
  if(b===back){trail.pop();show(trail.at(-1)!,false)}
  else if(d.reset!==undefined){trail=[];show('0')}
  else if(d.call!==undefined)show('call');
