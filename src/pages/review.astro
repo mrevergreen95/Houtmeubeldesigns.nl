@@ -1,0 +1,11 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import {company,locations,services,serviceCategories} from '@/lib/data';
+import LeadForm from '@/components/LeadForm.astro';
+import '@/styles/globals.css';
+---
+<Layout title="Een ervaring delen | Seghers Elektricien in Helmond" description="Deel je ervaring met Seghers Elektricien in Helmond via Google of geef je feedback rechtstreeks aan ons door. We horen graag wat je van ons werk vond.">
+<main class="bg-slate-50 py-14 px-5"><div class="mx-auto max-w-3xl">
+<div class="min-w-0"><a class="font-bold text-brand-primary" href="/">← Seghers Elektricien</a>
+<h1 class="text-4xl font-extrabold tracking-tight mt-6 mb-5">Hoe heb je ons werk ervaren?</h1>
+<div class="prose prose-slate prose-a:text-brand-primary-dark max-w-full"><p>Wat ging goed en wat kunnen we verbeteren? Deel je ervaring op Google of neem rechtstreeks contact met ons op.</p><a class="inline-block rounded-xl bg-brand-dark text-white! no-underline px-6 py-3" href={company.googleReviewUrl}>Schrijf een Google-review →</a><p><a href={'mailto:'+company.email}>Stuur persoonlijke feedback</a></p></div></div></div></main></Layout>

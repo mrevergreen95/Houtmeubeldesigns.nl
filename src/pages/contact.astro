@@ -1,0 +1,11 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import {company,locations,services,serviceCategories} from '@/lib/data';
+import LeadForm from '@/components/LeadForm.astro';
+import '@/styles/globals.css';
+---
+<Layout title="Contact en spoed | Seghers Elektricien in Helmond" description="Vraag een offerte aan voor elektra in Helmond of bespreek je klus met Seghers Elektricien. Bel bij een urgente stroomstoring rechtstreeks met ons.">
+<main class="bg-slate-50 py-14 px-5"><div class="mx-auto max-w-6xl grid lg:grid-cols-2 gap-10 items-start">
+<div class="min-w-0"><a class="font-bold text-brand-primary" href="/">← Seghers Elektricien</a>
+<h1 class="text-4xl font-extrabold tracking-tight mt-6 mb-5">Contact met Seghers Elektricien</h1>
+<div class="prose prose-slate prose-a:text-brand-primary-dark max-w-full"><p>Voor spoed bel je direct. Voor een terugbelverzoek, laadpunt of groepenkast gebruik je de configurator.</p><button class="px-5 py-3 bg-brand-primary text-white rounded-xl font-bold" onclick={`window.location.href='${company.phoneLink}'`}>Bel {company.phone}</button><h2>Bespreek je plannen</h2><p><a href={'mailto:'+company.email}>{company.email}</a><br/>{company.address}<br/>{company.postalCode} {company.city}</p><p>Vermeld bij een aanvraag de plaats en het gewenste werk. Bij een verbouwing helpt een plattegrond.</p><a href="/#werkgebied">Bekijk ons werkgebied</a></div></div><LeadForm /></div></main></Layout>

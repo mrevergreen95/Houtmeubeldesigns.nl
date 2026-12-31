@@ -1,0 +1,8 @@
+---
+import { services } from '@/lib/data';
+import Landing from '@/components/Landing.astro';
+export function getStaticPaths() {
+ return services.map((item,index)=>({params:{slug:item.slug}, props:{index}}));
+}
+---
+<Landing index={Astro.props.index} local={false} />
