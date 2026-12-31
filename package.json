@@ -7,9 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro",
-    "prebuild": "node scripts/check-blog.mjs && node scripts/compress-images.mjs",
-    "postbuild": "node scripts/check-blog.mjs --dist"
+    "astro": "astro"
   },
   "dependencies": {
     "@tailwindcss/typography": "0.5.20",

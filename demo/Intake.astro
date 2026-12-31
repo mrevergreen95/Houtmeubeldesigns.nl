@@ -1,0 +1,34 @@
+---
+import Standard from './Standard.astro';
+import {cards} from './data';
+---
+<div id="intake">
+<div class="switch"><button aria-pressed="true" data-mode="standard">Standaard aanvraag</button><button aria-pressed="false" data-mode="config">Meubelconfigurator</button></div>
+<Standard/>
+<div hidden id="config" class="rounded-2xl bg-white p-5 shadow-xl">
+<div id="preview"><img width="106" height="84" alt="Sfeerbeeld"/><div><strong id="model"></strong><p id="chosen"></p></div></div>
+<form id="design">
+<fieldset><legend>1. Kies uw meubel</legend><div class="choices">{cards.map(([name,id],i)=><label><input type="radio" name="model" checked={i===0} value={name} data-img={id}/>{['Loungeset','Hoekbank','Tuintafel','Buitenkeuken','Binnenmeubel','Horecameubel'][i]}</label>)}</div></fieldset>
+<fieldset hidden><legend>2. Hout en afwerking</legend><div class="choices">{['Steigerhout','Douglas','Eiken','Hardhout','Teak','Graag advies'].map((wood,i)=><label><input type="radio" name="wood" checked={i===5} value={wood}/>{wood}</label>)}</div><label>Afwerking<select name="finish"><option>In overleg</option><option>Onbehandeld</option><option>Geolied</option><option>Gebeitst</option></select></label></fieldset>
+<fieldset hidden><legend>3. Afmetingen in cm</legend><p>Vul in wat u al weet. Open maten bespreken we samen.</p><div class="flex gap-2">{['Breedte','Diepte','Hoogte'].map(t=><label>{t}<input name={t} type="number" min="1" max="9999" placeholder="cm"/></label>)}</div><label>Extra wensen<textarea name="details" placeholder="Bijvoorbeeld: een extra opbergvak"></textarea></label></fieldset>
+<fieldset hidden><legend>4. Uw gegevens</legend><label>Naam<input autocomplete="name" required/></label><label>Telefoonnummer<input type="tel" autocomplete="tel" required pattern="[0-9+ ]{8,20}"/></label><label>E-mailadres<input type="email" autocomplete="email" required/></label></fieldset>
+<div class="flex gap-5 items-baseline"><button type="button" id="prev" hidden>Terug</button><button class="send" id="next">Volgende →</button></div></form>
+<div hidden id="ready"><b>Demo afgerond</b><button class="send" id="again">Opnieuw samenstellen</button></div><small class="block text-center mt-3 text-gray-500">Demo · Uw gegevens worden niet verstuurd.</small></div></div>
+<script>
+const by=(id:string)=>document.getElementById(id)!;
+const design=by('design') as HTMLFormElement, sets=Array.from(design.querySelectorAll('fieldset'));
+let step=0;
+function preview(){
+ const data=new FormData(design); const radio=design.querySelector<HTMLInputElement>('[name=model]:checked')!;
+ by('preview').querySelector('img')!.src='/'+radio.dataset.img+'.webp';by('model').textContent=radio.value;
+ const sizes=['Breedte','Diepte','Hoogte'].map(k=>data.get(k)?k+' '+data.get(k)+' cm':'').filter(Boolean);
+ by('chosen').textContent=[data.get('wood'),data.get('finish'),...sizes].join(' · ');
+}
+function render(){sets.forEach((f,i)=>{f.disabled=f.hidden=i!==step});by('prev').hidden=!step;by('next').textContent=step===3?'Offerte aanvragen':'Volgende →';design.hidden=step===4;by('ready').hidden=!design.hidden;}
+function update(){sets.forEach(f=>f.disabled=false);preview();render()}
+design.oninput=update;design.onsubmit=e=>{e.preventDefault();step++;render()};by('prev').onclick=()=>{step--;render()};by('again').onclick=()=>{step=0;design.reset();update()};update();
+document.addEventListener('click',e=>{const b=(e.target as Element).closest('button');if(!b||(!b.dataset.mode&&!b.matches('[data-item],[data-goto],[data-call],.btn-whatsapp')))return;
+ const config=b.dataset.mode==='config';by('config').hidden=!config;by('advies').hidden=config;document.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach(t=>t.setAttribute('aria-pressed',String((t.dataset.mode==='config')===config)));
+ if(!by('intake').contains(b))requestAnimationFrame(()=>by('intake').scrollIntoView({block:'start'}));
+},true);
+</script>

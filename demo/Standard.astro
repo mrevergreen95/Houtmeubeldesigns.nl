@@ -1,0 +1,112 @@
+---
+import Icon from '@/components/Icon.astro';
+import {groups} from './data';
+const formId='advies', preselectedService='';
+const questions=[
+ {title:'Waar komt het meubel te staan?',options:['Buiten in de open lucht','Onder een overkapping','Binnen','Nog in overleg']},
+ {title:'Weet u de afmetingen al?',options:['Ja, de maten zijn bekend','Ik heb een schatting','Ik wil advies over de maten']},
+ {title:'Wanneer wilt u het meubel gebruiken?',options:['Zo snel mogelijk','Over 1 tot 3 maanden','Later dit jaar of volgend jaar','Ik ben me aan het oriënteren']}
+];
+---
+<div class="lead-form-card relative z-10 bg-white rounded-2xl shadow-[0_18px_45px_rgba(15,23,42,0.14)] border border-slate-300 overflow-hidden" id={formId} data-leadform data-engine="standard" data-preselected={preselectedService}>
+  <div class="h-1.5 bg-gray-100">
+    <div id={formId+'-lf-progress'} class="h-full transition-all duration-500 ease-out bg-brand-primary" style="width: 16%;"></div>
+  </div>
+
+  <div class="p-6 sm:p-7">
+    <div class="flex items-center justify-between mb-4" id={formId+'-lf-progress-header'}>
+      <button type="button" id={formId+'-lf-back'} class="hidden items-center gap-1 text-xs font-semibold text-gray-500 hover:text-brand-primary transition-colors">
+        <Icon name="chevronLeft" class="w-3.5 h-3.5" />
+        Terug
+      </button>
+      <span class="text-xs text-gray-500 font-semibold" id={formId+'-lf-step-label'}>Stap 1 van 6</span>
+      <span class="text-xs font-bold text-brand-primary" id={formId+'-lf-progress-pct'}>16%</span>
+    </div>
+
+    <div id={formId+'-lf-views'}>
+      {/* Stap 0 */}
+      <div data-step="0">
+        <h3 class="font-extrabold text-lg text-text-dark">Hoe kunnen wij u helpen?</h3>
+        <p class="text-sm text-gray-500 mb-4">Kies een optie om verder te gaan.</p>
+        <div class="space-y-2.5">
+          <button type="button" data-goto="intake_start" class="w-full flex items-center gap-4 p-4 border-2 border-brand-primary bg-brand-tint rounded-xl active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-brand-primary/20 transition-all text-left group hover:border-brand-primary hover:bg-brand-tint">
+            <span class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 bg-brand-tint text-brand-primary group-hover:bg-brand-primary group-hover:text-white transition-colors"><Icon name="clipboard" class="w-5 h-5" /></span>
+            <span class="flex-1 min-w-0">
+              <span class="block font-bold text-sm text-text-dark">Offerte aanvragen</span>
+              <span class="block text-gray-500 text-xs">Beantwoord een paar korte vragen</span>
+            </span>
+            <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary group-hover:translate-x-0.5 transition-all" />
+          </button>
+
+          <button type="button" data-goto="snel_contact" class="w-full flex items-center gap-4 p-4 border-2 border-gray-200 bg-white rounded-xl active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-green-500/20 transition-all text-left group hover:border-green-500 hover:bg-green-50">
+            <span class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 bg-green-50 text-green-600 group-hover:bg-green-100 transition-colors"><Icon name="phone" class="w-5 h-5" /></span>
+            <span class="flex-1 min-w-0">
+              <span class="block font-bold text-sm text-text-dark">Terugbelverzoek</span>
+              <span class="block text-gray-500 text-xs">Snel uw contactgegevens achterlaten</span>
+            </span>
+            <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-green-600 group-hover:translate-x-0.5 transition-all" />
+          </button>
+
+          <button type="button" class="btn-whatsapp w-full flex items-center gap-4 p-4 border-2 border-gray-200 bg-white rounded-xl active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-green-500/20 transition-all text-left group hover:border-[#25D366] hover:bg-green-50">
+            <span class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 bg-green-50 text-[#25D366] group-hover:bg-green-100 transition-colors"><Icon name="whatsapp" class="w-5 h-5" /></span>
+            <span class="flex-1 min-w-0">
+              <span class="block font-bold text-sm text-text-dark">Aanvragen via WhatsApp</span>
+              <span class="block text-gray-500 text-xs">Bespreek uw idee via WhatsApp</span>
+            </span>
+            <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-[#16a34a] group-hover:translate-x-0.5 transition-all" />
+          </button>
+
+
+<button data-call class="flex items-center justify-center gap-2 font-bold text-sm w-full py-2"><Icon name="phone"/> +31 6 33314793</button></div></div>
+<div data-step="intake_start" class="hidden"><h3>Wat wilt u laten maken?</h3>
+{groups.map(([group])=><button class="pick" data-group={group}>{group} <span>›</span></button>)}<button class="pick" data-item="Ander maatwerk">Ander maatwerk <span>›</span></button></div>
+<div data-step="items" class="hidden"><h3>Kies uw product</h3>
+{groups.map(([group,...items])=><div data-products={group}>{items.map(item=><button class="pick" data-item={item}>{item} <span>›</span></button>)}</div>)}</div>
+{questions.map(({title,options},idx)=>(<div data-step={'q'+idx} class="hidden">
+        <h3 class="font-extrabold text-lg text-text-dark mb-4" >{title}</h3>
+        <div class="space-y-2.5" >
+          {options.map((o) => (
+            <button type="button" data-choice={o} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
+              <span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="chevronRight" class="w-4.5 h-4.5 w-5 h-5" /></span>
+              <span class="text-sm font-bold text-text-dark flex-1">{o}</span>
+              <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary transition-colors" />
+            </button>
+          ))}
+        </div>
+      </div>))}
+<form data-step="contact" class="hidden"><h3>Uw offerteaanvraag</h3><p id="summary"></p>
+<label>Naam<input required autocomplete="name"></label><label>Telefoonnummer<input type="tel" autocomplete="tel" required pattern="[0-9+ ]{8,20}"></label><label>E-mailadres<input type="email" autocomplete="email" required></label><label>Afmetingen en wensen<textarea rows="2" placeholder="Bijvoorbeeld: 240 × 180 cm, hoek links"></textarea></label><label>Foto of schets (optioneel)<input type="file" accept="image/*"></label><button class="send">Offerte aanvragen →</button></form>
+<form data-step="snel_contact" class="hidden"><h3 id="quick"></h3><label>Naam<input required autocomplete="name"></label><label>Telefoonnummer<input type="tel" required autocomplete="tel" pattern="[0-9+ ]{8,20}"></label><button class="send" id="submitQuick"></button></form>
+<div data-step="success" class="hidden"><h3>Demo afgerond</h3><p>Er zijn geen gegevens verstuurd.</p><button class="send" data-reset>Nieuwe aanvraag</button></div>
+<div data-step="call" class="hidden"><h3>+31 6 33314793</h3><p>In deze demo wordt geen gesprek gestart.</p><button class="send" data-reset>Terug naar start</button></div>
+</div><small class="block text-center mt-3 text-gray-500">Demo · Uw gegevens worden niet verstuurd.</small></div></div>
+<script>
+const el=(id:string)=>document.getElementById(id)!;
+const card=el('advies'), back=el('advies-lf-back');
+let trail=['0'], item='', answers:string[]=[];
+function show(step:string, push=true){
+ if(push)trail.push(step);
+ card.querySelectorAll<HTMLElement>('[data-step]').forEach(p=>p.classList.toggle('hidden',p.dataset.step!==step));
+ const n=({ '0':1,intake_start:2,items:2,q0:3,q1:4,q2:5,contact:6,snel_contact:2,call:2,success:1 } as Record<string,number>)[step];
+ const max=['call','snel_contact'].includes(step)?2:step==='success'?1:6;
+ const pct=Math.floor(n*100/max)+'%';
+ el('advies-lf-progress').style.width=pct;el('advies-lf-progress-pct').textContent=pct;
+ el('advies-lf-step-label').textContent=`Stap ${n} van ${max}`;back.classList.toggle('hidden',trail.length<2);
+ if(card.getBoundingClientRect().top<68||card.getBoundingClientRect().bottom>innerHeight-52)card.scrollIntoView({block:'start'});
+}
+document.addEventListener('click',e=>{
+ const b=(e.target as Element).closest('button');if(!b)return;
+ const d=b.dataset;
+ if(!card.contains(b))trail=['0'];
+ if(b===back){trail.pop();show(trail.at(-1)!,false)}
+ else if(d.reset!==undefined){trail=[];show('0')}
+ else if(d.call!==undefined)show('call');
+ else if(b.matches('.btn-whatsapp')||d.goto==='snel_contact'){
+ const wa=b.matches('.btn-whatsapp');el('quick').textContent=wa?'Contact via WhatsApp':'Terugbelverzoek';el('submitQuick').textContent=wa?'Verder naar WhatsApp':'Laat mij terugbellen';show('snel_contact')}
+ else if(d.goto)show(d.goto);
+ else if(d.group){card.querySelectorAll<HTMLElement>('[data-products]').forEach(p=>p.hidden=p.dataset.products!==d.group);show('items')}
+ else if(d.item){item=d.item;answers=[];show('q0')}
+ else if(d.choice){const idx=Number(trail.at(-1)!.slice(1));answers[idx]=d.choice;el('summary').textContent=[item,...answers].join(' · ');show(idx===2?'contact':'q'+(idx+1))}
+});
+card.addEventListener('submit',e=>{e.preventDefault();(e.target as HTMLFormElement).reset();trail=[];show('success')});
+</script>
