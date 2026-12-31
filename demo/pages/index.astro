@@ -62,7 +62,10 @@ Van een steigerhouten hoekbank onder uw veranda tot een eiken eettafel voor het 
 <span>Ook voor horeca en bedrijven</span>
               </li>
             </ul>
-<button type="button" class="inline-flex items-center gap-2 rounded-xl bg-brand-primary px-6 py-3 text-white font-bold" data-call><Icon name="phone"/> Bel {company.phone}</button>
+<div data-review-badge class="inline-flex items-center gap-3 rounded-xl border border-white/25 bg-white/10 px-4 py-3 text-white backdrop-blur-sm">
+  <span aria-hidden="true" class="flex gap-0.5 text-amber-400">{Array.from({length:5},()=> <Icon name="star" class="w-5 h-5 fill-current" />)}</span>
+  <span class="text-sm font-bold">Tevreden klanten</span>
+</div>
           </div>
         </div>
 
